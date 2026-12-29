@@ -1,0 +1,19 @@
+[Unit]
+Description=Tugasku Admin Monitoring Web (Laravel Rust)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botapp
+Group=botapp
+WorkingDirectory=/opt/tugasku
+EnvironmentFile=/opt/tugasku/.env
+ExecStart=/opt/tugasku/target/release/tugasku serve --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
